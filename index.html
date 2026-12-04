@@ -1026,8 +1026,8 @@
         type: "Operations Coordinator",
         place: "Provence / Europe",
         text: "Je contribue à la logistique et au bon fonctionnement du hub français de Backroads, qui soutient les opérations de ses voyages actifs.",
-        image: "images/bike_road_alpilles.png",
-        imageAlt: "",
+        image: "images/backroads-vans.webp",
+        imageAlt: "Deux vans Backroads équipés de porte-vélos devant un paysage de montagne",
         tags: ["Logistique", "Tourisme actif", "Coordination opérationnelle"],
         longDescription: "Depuis novembre 2026, je travaille au sein de l’équipe Operations de Backroads à Pernes-les-Fontaines. Je participe à l’organisation du hub français et j’apporte un appui logistique aux équipes dans un environnement international.",
         sections: [
@@ -1280,7 +1280,7 @@
       const item = type === "project" ? projects[index] : explorations[index];
 
       document.getElementById("modalImage").src = item.image;
-      document.getElementById("modalImage").alt = item.title;
+      document.getElementById("modalImage").alt = item.imageAlt ?? item.title;
       const logo = document.getElementById("modalLogo");
       logo.hidden = !item.logo;
       if (item.logo) {
