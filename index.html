@@ -377,20 +377,6 @@
     .card:hover img { transform: scale(1.05); }
 
     .card-body { padding: 28px; }
-    .project-logo {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 140px;
-      height: 80px;
-      padding: 7px 10px;
-      margin-bottom: 18px;
-      border-radius: 8px;
-      background: #fff;
-    }
-    .project-logo img { width: 120px; height: 66px; object-fit: contain; }
-    .card:hover .project-logo img { transform: none; }
-
     .meta {
       font-size: 12px;
       text-transform: uppercase;
@@ -612,7 +598,7 @@
       color: white;
     }
 
-    .modal-hero img {
+    .modal-hero > img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -646,6 +632,18 @@
       bottom: 34px;
       right: 40px;
     }
+
+    .modal-logo {
+      width: auto;
+      height: 24px;
+      max-width: 128px;
+      margin: 0 0 8px;
+      object-fit: contain;
+      object-position: left center;
+      filter: url(#detail-logo-monochrome);
+    }
+
+    .modal-logo[hidden] { display: none; }
 
     .modal-title h2 {
       font-size: clamp(3rem, 7vw, 6rem);
@@ -942,6 +940,20 @@
     <button class="btn btn-dark" type="button" onclick="openContact()">Discuter d’une opportunité</button>
   </footer>
 
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+      <!-- Convert the original white backgrounds to transparency over the cover photo. -->
+      <filter id="detail-logo-monochrome" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="
+          0 0 0 0 1
+          0 0 0 0 1
+          0 0 0 0 1
+          -0.2126 -0.7152 -0.0722 0 1" />
+        <feComposite in2="SourceAlpha" operator="in" />
+      </filter>
+    </defs>
+  </svg>
+
   <!-- Modale projet / exploration -->
   <div id="detailModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true" tabindex="-1">
     <div class="modal-card">
@@ -950,6 +962,7 @@
         <button class="close" type="button" aria-label="Fermer la fenêtre" onclick="closeModal('detailModal')">✕</button>
         <div class="modal-title">
           <p id="modalMeta" class="meta"></p>
+          <img id="modalLogo" class="modal-logo" alt="" hidden>
           <h2 id="modalTitle"></h2>
           <p id="modalType" class="type"></p>
         </div>
@@ -1010,8 +1023,6 @@
       {
         title: "Backroads",
         logo: "images/backroads-logo.svg",
-        logoWidth: 641,
-        logoHeight: 66,
         type: "Operations Coordinator",
         place: "Provence / Europe",
         text: "Je contribue à la logistique et au bon fonctionnement du hub français de Backroads, qui soutient les opérations de ses voyages actifs.",
@@ -1033,8 +1044,6 @@
       {
         title: "Sun-E-Bike Provence",
         logo: "images/sun-e-bike-logo.jpg",
-        logoWidth: 440,
-        logoHeight: 162,
         type: "Cyclotourisme & expérience client",
         place: "Alpilles • Provence",
         text: "Responsable d'une agence de cyclotourisme, en charge du développement de l'activité, de la relation client et de la conception d'itinéraires à vélo en Provence.",
@@ -1075,8 +1084,6 @@
       {
         title: "Ville de La Possession",
         logo: "images/ville-la-possession-logo.png",
-        logoWidth: 400,
-        logoHeight: 217,
         type: "Développement territorial",
         place: "Île de La Réunion",
         text: "Chef de projet mobilités actives, en charge du développement de projets favorisant les déplacements à vélo et la valorisation des mobilités actives sur le territoire.",
@@ -1224,7 +1231,6 @@
             </div>
             <div class="card-body">
               <p class="meta">${escapeHtml(project.place)}</p>
-              ${project.logo ? `<div class="project-logo"><img src="${escapeHtml(project.logo)}" alt="Logo ${escapeHtml(project.title)}" width="${project.logoWidth || 400}" height="${project.logoHeight || 106}" loading="lazy"></div>` : ""}
               <h3>${escapeHtml(project.title)}</h3>
               <p class="type">${escapeHtml(project.type)}</p>
               <p class="desc">${escapeHtml(project.text)}</p>
@@ -1275,6 +1281,13 @@
 
       document.getElementById("modalImage").src = item.image;
       document.getElementById("modalImage").alt = item.title;
+      const logo = document.getElementById("modalLogo");
+      logo.hidden = !item.logo;
+      if (item.logo) {
+        logo.src = item.logo;
+      } else {
+        logo.removeAttribute("src");
+      }
       document.getElementById("modalTitle").textContent = item.title;
       document.getElementById("modalMeta").textContent = item.place || item.meta || "";
       document.getElementById("modalType").textContent = item.type || item.subtitle || "";
