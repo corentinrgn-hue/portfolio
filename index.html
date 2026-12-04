@@ -1072,21 +1072,22 @@
         ]
       },
       {
-        title: "Reunion Aventure",
-        type: "Cartographie touristique interactive",
-        place: "Île de La Réunion",
-        text: "Projet personnel de conception d'une carte interactive dédiée à la découverte des meilleures activités touristiques de La Réunion.",
-        image: "images/reunion-aventure.png",
-        tags: ["Cartographie", "Développement web", "Tourisme outdoor"],
-        longDescription: "Projet personnel de conception d'une plateforme web dédiée à la découverte des activités outdoor de La Réunion, associant cartographie interactive, itinéraires et valorisation du territoire.",
+        title: "Backroads",
+        type: "Operations Coordinator",
+        place: "Pernes-les-Fontaines • Provence",
+        text: "Je coordonne la préparation des vélos et du matériel pour les voyages actifs de Backroads depuis le hub français.",
+        image: "images/bike_road_alpilles.png",
+        imageAlt: "",
+        tags: ["Logistique", "Cyclotourisme", "Coordination opérationnelle"],
+        longDescription: "Depuis novembre 2026, je travaille au sein de l'équipe Operations de Backroads à Pernes-les-Fontaines. Avec une équipe internationale, je prépare les vélos et les équipements nécessaires aux voyages actifs et j'assure leur suivi au retour.",
         sections: [
           {
-            title: "Cartographie interactive",
-            text: "Création d'une carte interactive recensant les principaux sites naturels, activités outdoor et points d'intérêt touristique de La Réunion afin de faciliter leur découverte."
+            title: "Logistique des départs et retours",
+            text: "Préparation et réception des vélos et du matériel, rangement des équipements et organisation de l'entrepôt pour faciliter les départs et les retours des équipes terrain."
           },
           {
-            title: "Sélection des contenus",
-            text: "Recherche, sélection et test des points d'intérêt touristiques pour proposer une lecture claire et intuitive de l'offre outdoor de l'île."
+            title: "Entretien des vélos et du matériel",
+            text: "Contrôle de l'état des équipements, réparations courantes sur les vélos et entretien des remorques et des porte-vélos des vans."
           }
         ]
       }
@@ -1216,7 +1217,7 @@
         return `
           <article class="card dark-card">
             <div class="card-img">
-              <img src="${project.image}" alt="${escapeHtml(project.title)}">
+              <img src="${project.image}" alt="${escapeHtml(project.imageAlt ?? project.title)}">
             </div>
             <div class="card-body">
               <p class="meta">${escapeHtml(project.place)}</p>
